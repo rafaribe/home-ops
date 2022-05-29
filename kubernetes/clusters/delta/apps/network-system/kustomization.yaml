@@ -4,3 +4,4 @@ resources:
   - dynamic-dns
   - external-dns
   - ingress-nginx
+  - default-certificate
