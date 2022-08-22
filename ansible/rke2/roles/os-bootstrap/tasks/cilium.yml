@@ -3,7 +3,7 @@
   delegate_to: localhost
   template:
     src: cilium.yaml
-    dest: /home/rafaribe/code/home-ops/bootstrap/ansible/rke2/manifests/cilium.yaml
+    dest: /home/rafaribe/code/rafaribe/home-ops/ansible/rke2/roles/os-bootstrap/templates/cilium.yaml
     owner: rafaribe
     group: rafaribe
     mode: 0644
