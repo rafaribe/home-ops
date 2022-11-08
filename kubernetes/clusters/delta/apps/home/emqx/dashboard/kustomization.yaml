@@ -1,7 +1,7 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: home
+namespace: home-automation
 configMapGenerator:
   - name: emq
     files:
@@ -16,6 +16,6 @@ generatorOptions:
   disableNameSuffixHash: true
   annotations:
     kustomize.toolkit.fluxcd.io/substitute: disabled
-    grafana_folder: "home"
+    grafana_folder: "home-automation"
   labels:
     grafana_dashboard: "true"
