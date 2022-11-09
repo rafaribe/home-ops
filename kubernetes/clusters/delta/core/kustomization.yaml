@@ -4,6 +4,5 @@ kind: Kustomization
 resources:
   - cert-manager
   - cilium
-  #- metallb
   - rook-ceph
- # - postgres
+  - crossplane
