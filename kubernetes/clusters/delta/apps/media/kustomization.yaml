@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - calibre
   - calibre-web
+  - readarr
