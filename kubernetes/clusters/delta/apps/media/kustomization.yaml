@@ -5,3 +5,4 @@ resources:
   - calibre
   - calibre-web
   - readarr
+  - jellyfin
