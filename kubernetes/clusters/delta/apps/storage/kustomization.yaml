@@ -5,3 +5,4 @@ resources:
   - csi-driver-nfs
   - minio
   - kopia-web
+  - volsync
