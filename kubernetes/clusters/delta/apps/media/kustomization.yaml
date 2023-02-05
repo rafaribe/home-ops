@@ -6,3 +6,4 @@ resources:
   - calibre-web
   - readarr
   - jellyfin
+  - radarr
