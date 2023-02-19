@@ -1,5 +1,5 @@
 Quick oneliner to run on CLI
 
 ```sh
-export $(xargs <.env)&& tf plan
+export $(sops -d .env) && tf plan
 ```
