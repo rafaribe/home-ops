@@ -33,7 +33,7 @@ spec:
       service:
         annotations:
           metallb.universe.tf/loadBalancerIPs: |-
-            ${LB_NGINX_NORDRASSIL}
+            ${LB_NGINX_SKOVALD}
         externalTrafficPolicy: Local
       publishService:
         enabled: true
