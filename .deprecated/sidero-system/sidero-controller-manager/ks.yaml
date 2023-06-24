@@ -8,7 +8,7 @@ metadata:
   labels:
     substitution.flux.home.arpa/enabled: "true"
 spec:
-  path: "./kubernetes/clusters/nordrassil/apps/sidero-system/sidero-controller-manager/servers"
+  path: "./kubernetes/clusters/truenas/apps/sidero-system/sidero-controller-manager/servers"
   prune: true
   sourceRef:
     kind: GitRepository
@@ -26,7 +26,7 @@ metadata:
   labels:
     substitution.flux.home.arpa/enabled: "true"
 spec:
-  path: "./kubernetes/clusters/nordrassil/apps/sidero-system/sidero-controller-manager/server-classes"
+  path: "./kubernetes/clusters/truenas/apps/sidero-system/sidero-controller-manager/server-classes"
   prune: true
   sourceRef:
     kind: GitRepository
@@ -45,7 +45,7 @@ metadata:
   labels:
     substitution.flux.home.arpa/enabled: "true"
 spec:
-  path: "./kubernetes/clusters/nordrassil/apps/sidero-system/sidero-controller-manager/clusters"
+  path: "./kubernetes/clusters/truenas/apps/sidero-system/sidero-controller-manager/clusters"
   prune: true
   sourceRef:
     kind: GitRepository
