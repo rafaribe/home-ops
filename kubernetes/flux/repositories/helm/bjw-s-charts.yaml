@@ -2,8 +2,8 @@
 apiVersion: source.toolkit.fluxcd.io/v1beta2
 kind: HelmRepository
 metadata:
-  name: bjw-s-charts
+  name: bjw-s
   namespace: flux-system
 spec:
   interval: 2h
-  url: https://bjw-s.github.io/helm-charts/
+  url: https://bjw-s.github.io/helm/
