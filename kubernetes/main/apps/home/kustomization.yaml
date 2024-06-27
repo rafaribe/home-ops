@@ -6,5 +6,5 @@ resources:
   # Pre Flux-Kustomizations
   - ./namespace.yaml
   # Flux-Kustomizations
-  #- ./emqx/ks.yaml
+  #- ./frigate/ks.yaml # need further optimization
   - ./home-assistant/ks.yaml
