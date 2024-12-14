@@ -28,8 +28,8 @@ spec:
       replicaCount: 2
       service:
         annotations:
-          external-dns.alpha.kubernetes.io/hostname: internal.rafaribe.com
-          lbipam.cilium.io/ips: ${LB_NGINX_INTERNAL}
+          external-dns.alpha.kubernetes.io/hostname: internal-utility.rafaribe.com
+          lbipam.cilium.io/ips: ${LB_NGINX_INTERNAL_UTILITY}
       ingressClassResource:
         name: internal
         default: true
