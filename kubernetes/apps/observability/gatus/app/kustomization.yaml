@@ -7,10 +7,6 @@ resources:
   - ./helmrelease.yaml
   - ./prometheusrule.yaml
   - ./pvc.yaml
-configMapGenerator:
-  - name: gatus-configmap
-    files:
-      - config.yaml=./resources/config.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
