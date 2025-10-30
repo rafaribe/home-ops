@@ -1,7 +1,7 @@
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: garage
+  name: garage-home-ops
   namespace: database
 spec:
   configuration:
