@@ -18,7 +18,7 @@ spec:
           whodb:
             image:
               repository: docker.io/clidey/whodb
-              tag: 0.136.0@sha256:6d773a55e016c06c20204657ac3f63109d371d7a8b7aa2ab406dd8a0ed6278a4
+              tag: 0.142.0@sha256:be7fc222094d4446cb21c02322f355b3b0667eeec6f30886ce1cd10e4c7d99d8
             envFrom:
               - secretRef:
                   name: whodb
