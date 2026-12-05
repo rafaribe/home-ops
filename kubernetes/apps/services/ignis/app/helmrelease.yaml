@@ -39,7 +39,7 @@ spec:
           app:
             image:
               repository: docker.io/nobbe/ignis
-              tag: 0.8.18@sha256:8faba2774dd9069360aedbf9ace87cdf926c454ccee56a2d7bc5ff7556737567
+              tag: 0.9.1@sha256:5d36eb4d355af2f9be570475626633e27ec56c4a032e465711eeadfa4f168186
             env:
               OBSIDIAN_VERSION: "1.12.7"
               PGID: "1000"
