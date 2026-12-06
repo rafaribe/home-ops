@@ -36,7 +36,7 @@ spec:
           app:
             image:
               repository: ghcr.io/brf-tech/filex
-              tag: v0.57.5@sha256:f29ecc446e9fe340bce520125efefeea2c47d360a6dcbc4b27a5c8b215800e29
+              tag: v0.64.1@sha256:79c779a4f1e9c3759206fef7f09eaed7e4cda8fc1d4d1a1d4090513a3d8000da
             env:
               FILEX_DATA_DIR: /data
               FILEX_DEFAULT_STORAGE_DRIVER: local
