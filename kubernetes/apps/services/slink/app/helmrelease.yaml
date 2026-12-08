@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: anirdev/slink
-              tag: v1.14.4@sha256:529ac1e0cb9d4509f95b6a5b982b28e43980a8696f05091f81b67de8450038c7
+              tag: v1.14.7@sha256:b76220fd4ec8b9cd8d739c3271fb29da0d7c8d51b171f22bfa9394ac843b9144
             env:
               ORIGIN: https://slink.rafaribe.com
               STORAGE_PROVIDER: local
