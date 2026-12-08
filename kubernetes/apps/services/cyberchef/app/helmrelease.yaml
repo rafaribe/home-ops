@@ -31,7 +31,7 @@ spec:
             image:
               # https://hub.docker.com/r/mpepping/cyberchef
               repository: docker.io/mpepping/cyberchef
-              tag: v11.5.0@sha256:d75426ccf924157f4ade18d319b6eb0963559ac228d5e4a59b4c8fefcad9b420
+              tag: v11.7.0@sha256:a72b062daf98d4a3ccdd2fb7c02c6272f954812dfc9f2be3ee2f34fb3b9bb3d1
             env:
               TZ: Europe/Lisbon
               PORT: &port 8000
