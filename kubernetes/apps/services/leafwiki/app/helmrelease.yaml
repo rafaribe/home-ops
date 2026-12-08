@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/perber/leafwiki
-              tag: v0.14.2@sha256:6dd5efde8ddd37c94011131ce5f11ed3aa362af14385fc3192dfaedde04c6efc
+              tag: v0.15.2@sha256:04b39b9a89ef8bdafe8afe78b5105d8cb5fde1393032b28cf55deecf7c23c6bf
             env:
               TZ: Europe/Lisbon
               LEAFWIKI_PORT: &port 8080
