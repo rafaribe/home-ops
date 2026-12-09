@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/tautulli
-              tag: 2.18.2@sha256:d7ea1a79cf8cc2603890287d7c0e5bc277e4909c1df93f48f000833d2771eca0
+              tag: 2.19.2@sha256:6056e5719cf8b1d07b85cacecbe4334c7849b79636721e35b2e42745672886e2
             env:
               TZ: ${TIMEZONE:=Europe/Lisbon}
               TAUTULLI_HTTP_BASE_URL: https://tautulli.rafaribe.com
