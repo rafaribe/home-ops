@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/thelounge/thelounge
-              tag: 4.5.2@sha256:345af9c9d48d789f71a09d172fbc1bd3f250d47059c5a317497b67bd315989b7
+              tag: 4.5.2@sha256:60d42e314a1d13e37af23f7356e9d1a1aa49aa08a2288161d43fc2dc950b20b2
             env:
               THELOUNGE_HOME: /config
             securityContext:
