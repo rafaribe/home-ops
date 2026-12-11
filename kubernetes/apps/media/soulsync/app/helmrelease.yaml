@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: docker.io/boulderbadgedad/soulsync
-              tag: latest@sha256:4f9b5a3d39f0585228020045da088098773371582f80e91c5c6ba52ce5036404
+              tag: latest@sha256:4142491fb5a10d0c9125d945e1c310f888e090be4a5c81e01ea36632ed02da73
             env:
               PGID: "1000"
               PUID: "1000"
