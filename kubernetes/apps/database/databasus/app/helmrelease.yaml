@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: docker.io/databasus/databasus
-              tag: v3.64.0@sha256:a4bbf8b285c54f76c61a997d604cb22d7f53a01fe72b644a8abdb9b5b4cc82a5
+              tag: v3.79.0@sha256:2e244f1b6777c2e09163493be4ffd9ddef9d108180529f2f1eb87eb366e9e8a6
             env:
               TZ: "Europe/Lisbon"
             probes:
