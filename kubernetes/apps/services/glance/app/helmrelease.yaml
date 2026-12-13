@@ -50,7 +50,7 @@ spec:
           k8s-extension:
             image:
               repository: ghcr.io/lukasdietrich/glance-k8s/glance-k8s
-              tag: v0.5.8@sha256:e96b0d80b96a6d01afbf881f722507476133b770da1edb91b43f5bf60ec9f352
+              tag: v0.5.11@sha256:b34dc50c670136dc8806fe1e9e711f8257defa8351140e5f970828aefd28f38c
             probes:
               liveness:
                 custom: true
