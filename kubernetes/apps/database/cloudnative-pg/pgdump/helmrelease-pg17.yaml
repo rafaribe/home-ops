@@ -38,7 +38,7 @@ spec:
           app:
             image:
               repository: prodrigestivill/postgres-backup-local
-              tag: 18-alpine@sha256:5519b121b9f3058dc6f116927f8131a6f67951542dbf2cdacfd193f42daaa7a3
+              tag: 18-alpine@sha256:74868950916ef6efe03fa1a3f116d3739b89c24b0f03d4da967b56c44276cf83
             command: [/backup.sh]
             env:
               POSTGRES_DB_FILE: /config/db_list
