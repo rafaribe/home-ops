@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gethomepage/homepage
-              tag: v2.7.0@sha256:19c5c09184458a41b7b5915e71463a39f36cd33540f41bdbed008791b8182d5f
+              tag: v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
             env:
               TZ: Europe/Lisbon
               HOMEPAGE_ALLOWED_HOSTS: glance.rafaribe.com,homepage.rafaribe.com,home.rafaribe.com
