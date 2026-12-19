@@ -164,6 +164,10 @@ spec:
                       operator: In
                       values:
                         - amd64 # Don't place mons on turing pi nodes because eMMC doesn't have a big disk to avoid MON_DISK_LOW
+                    - key: kubernetes.io/hostname
+                      operator: NotIn
+                      values:
+                        - srv-07 # System SSD (UDSS 512G) has SATA write timeouts/link resets; mon store on /var stalls
       storage:
         useAllNodes: false
         useAllDevices: false
