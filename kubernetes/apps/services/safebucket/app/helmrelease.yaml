@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: docker.io/safebucket/safebucket
-              tag: 0.8.0@sha256:5bc4d214f790bf6a3ef9df34f74d94d364585e184b2bf796dc234555885f0164
+              tag: 0.9.3@sha256:f8ba8b0c178eb2b79bc75c582c3870f7526ce6e864068b4b792429ee62c4c2e8
             env:
               ACTIVITY__FILESYSTEM__INDEX_DIR: /app/data/activity-index
               ACTIVITY__FILESYSTEM__DIRECTORY: /app/data/activity
