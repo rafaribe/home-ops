@@ -38,6 +38,10 @@ spec:
     toolbox:
       enabled: true
     csi:
+      # cephcsi >= v3.18 requires x86-64-v3 (AVX2); srv-05's CPU lacks it ("Fatal glibc error: CPU does not support x86-64-v3")
+      cephcsi:
+        repository: quay.io/cephcsi/cephcsi
+        tag: v3.17.1@sha256:0b62db8afc9b174619186c87084a8952157daa719415c598603be22b63cc1293
       enableVolumeGroupSnapshot: false # TODO: enable this when v1beta1 CRDs are available
       kubeletDirPath: /var/lib/kubelet
       enableCSIHostNetwork: true
