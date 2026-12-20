@@ -99,7 +99,7 @@ spec:
             conditions: ["[STATUS] < 500"]
         hostnames: ["plex.rafaribe.com"]
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
         rules:
           - backendRefs:

@@ -91,7 +91,7 @@ spec:
 
         hostnames: ["tautulli.rafaribe.com"]
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
             sectionName: https
         rules:

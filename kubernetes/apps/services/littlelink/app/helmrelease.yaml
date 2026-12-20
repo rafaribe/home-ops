@@ -67,7 +67,7 @@ spec:
             app.kubernetes.io/name in (littlelink)
         hostnames: ["link.rafaribe.com"]
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
             sectionName: https
         rules:

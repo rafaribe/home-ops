@@ -82,7 +82,7 @@ spec:
       app:
         hostnames: ["{{ .Release.Name }}.rafaribe.com"]
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
     persistence:
       config:

@@ -77,7 +77,7 @@ spec:
           gethomepage.dev/siteMonitor: http://omni-tools.services:80
         hostnames: ["omni-tools.rafaribe.com"]
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
             sectionName: https
         rules:

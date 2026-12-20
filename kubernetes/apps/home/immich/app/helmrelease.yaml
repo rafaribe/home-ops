@@ -133,7 +133,7 @@ spec:
             gethomepage.dev/name in (immich-server)
         hostnames: ["photos.rafaribe.com"]
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
         rules:
           - backendRefs:

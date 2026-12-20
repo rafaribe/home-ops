@@ -132,7 +132,7 @@ spec:
         hostnames:
           - &host tandoor.rafaribe.com
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
             sectionName: https
         rules:

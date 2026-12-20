@@ -57,7 +57,7 @@ spec:
           gethomepage.dev/icon: wizarr.png
           gethomepage.dev/description: Plex Invite Management
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
             sectionName: https
         rules:
