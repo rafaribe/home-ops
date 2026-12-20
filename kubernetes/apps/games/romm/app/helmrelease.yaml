@@ -105,6 +105,11 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /etc/nginx/conf.d
+      run:
+        # romm >= 5.5 uses s6-overlay, which needs a writable, exec-capable /run
+        type: emptyDir
+        globalMounts:
+          - path: /run
       tmpfs:
         type: emptyDir
         advancedMounts:
