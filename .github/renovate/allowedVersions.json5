@@ -10,6 +10,12 @@
       "matchDatasources": ["docker"],
       "matchPackagePatterns": ["postgresql"],
       "allowedVersions": "<=17"
+    },
+    {
+      "description": "git-sync >= 4.8.0 stopped setting safe.directory; subcleaner/jbops sidecars abort with 'dubious ownership'",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["registry.k8s.io/git-sync/git-sync"],
+      "allowedVersions": "<4.8.0"
     }
   ]
 }
