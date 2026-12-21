@@ -114,7 +114,7 @@ spec:
         image:
           registry: docker.io
           repository: prompp/prompp
-          tag: 0.8.20@sha256:9744a424e66759270e09af875b467caeed22a2814b7bc26391dc93cfb651e248
+          tag: 0.8.21@sha256:29c0bac4f77bc65802ccf78821d14ca8030d5bfbaf0e36d6b27c19dd49048e7a
         version: v2.54.1
     prometheus-node-exporter:
       fullnameOverride: node-exporter
