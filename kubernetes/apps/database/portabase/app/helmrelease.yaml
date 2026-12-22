@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: docker.io/portabase/portabase
-              tag: 1.38.0@sha256:8b618f8b4e8cebbca265645fc00f578da00d0e3a6099852631814032e8c442b4
+              tag: 1.39.2@sha256:ff2ac73a5934c8a00d1e43f58cc7c68563705a998938f1378b0488b592d5fa10
             env:
               NODE_ENV: production
               PROJECT_URL: "https://portabase.rafaribe.com"
