@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/siderolabs/talosctl
-              tag: v1.14.8
+              tag: v1.14.9
             args:
               - --nodes=$(NODE_IP)
               - etcd
