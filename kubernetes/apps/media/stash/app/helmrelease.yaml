@@ -68,7 +68,7 @@ spec:
           uploader:
             image:
               repository: docker.io/gtstef/filebrowser
-              tag: 2.1.0-stable-slim@sha256:015308dd44fc9ca945e83682ed586f3bdb99e05156f6979f787eb608a388bc3b
+              tag: 2.1.1-stable-slim@sha256:fb8d048c22d6cca24e0a4b7770a77b8301794d9d3957c79917c8006fa88c38fb
             env:
               FILEBROWSER_CONFIG: /config/config.yaml
             probes:
