@@ -13,6 +13,8 @@ spec:
     drivers:
       cephfs:
         enabled: true
+        imageSet:
+          name: ceph-csi-drivers-image-set
         name: rook-ceph.cephfs.csi.ceph.com
         snapshotPolicy: volumeGroupSnapshot
         nodePlugin:
@@ -23,6 +25,8 @@ spec:
         enabled: false
       rbd:
         enabled: true
+        imageSet:
+          name: ceph-csi-drivers-image-set
         name: rook-ceph.rbd.csi.ceph.com
         snapshotPolicy: volumeSnapshot
         nodePlugin:
@@ -35,7 +39,7 @@ spec:
           priorityClassName: system-cluster-critical
           replicas: 2
         imageSet:
-          name: rook-csi-operator-image-set-configmap
+          name: ceph-csi-drivers-image-set
         nodePlugin:
           kubeletDirPath: /var/lib/kubelet
           priorityClassName: system-node-critical

@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/v1/configmap.json
+# Image overrides for the ceph-csi-operator drivers. Empty values use the operator defaults.
+#
+# cephcsi >= v3.18 requires x86-64-v3 (AVX2), and srv-05's CPU lacks it
+# ("Fatal glibc error: CPU does not support x86-64-v3"), so the plugin stays on v3.17.
+#
+# This is deliberately NOT rook's `rook-csi-operator-image-set-configmap`: rook v1.21
+# resets that ConfigMap on every reconcile whenever `plugin` starts with
+# `quay.io/cephcsi/cephcsi:v3.17` (resetStaleCSIImageSetConfigMap), which wipes the pin.
+# Drop this override once srv-05 is replaced or leaves the cluster.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ceph-csi-drivers-image-set
+data:
+  addons: ""
+  attacher: ""
+  plugin: quay.io/cephcsi/cephcsi:v3.17.1@sha256:0b62db8afc9b174619186c87084a8952157daa719415c598603be22b63cc1293
+  provisioner: ""
+  registrar: ""
+  resizer: ""
+  snapshotter: ""
