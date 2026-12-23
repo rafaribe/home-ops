@@ -1,0 +1,72 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Kromgo Badges
+
+# Kromgo is only reachable inside the cluster, so the self-hosted runner reads the
+# metrics and publishes them as shields.io endpoint JSON on the `badges` branch.
+# The branch is force-updated with a single parentless commit, so it never grows.
+# Only scheduled and manual triggers: never run untrusted PR code on this runner.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  main:
+    name: Publish badges
+    runs-on: arc-runner-set-home-ops
+    permissions:
+      contents: write
+    steps:
+      - name: Publish Kromgo metrics to the badges branch
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          KROMGO_URL: http://kromgo.observability.svc.cluster.local:8080
+          METRICS: >-
+            talos_version
+            kubernetes_version
+            cluster_age_days
+            cluster_uptime_days
+            cluster_node_count
+            cluster_pod_count
+            cluster_cpu_usage
+            cluster_memory_usage
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const branch = "badges";
+            const metrics = process.env.METRICS.split(/\s+/).filter(Boolean);
+
+            const tree = [];
+            for (const metric of metrics) {
+              const res = await fetch(`${process.env.KROMGO_URL}/${metric}`, { signal: AbortSignal.timeout(10000) });
+              if (!res.ok) {
+                core.warning(`${metric}: HTTP ${res.status}`);
+                continue;
+              }
+              const body = await res.json();
+              if (body.isError) core.warning(`${metric}: ${body.message}`);
+              tree.push({ path: `${metric}.json`, mode: "100644", type: "blob", content: JSON.stringify(body) + "\n" });
+            }
+            if (tree.length === 0) core.setFailed("No metrics could be read from Kromgo");
+            if (tree.length === 0) return;
+
+            const { data: newTree } = await github.rest.git.createTree({ owner, repo, tree });
+            const { data: commit } = await github.rest.git.createCommit({
+              owner, repo, tree: newTree.sha, parents: [], message: "chore: update kromgo badges",
+            });
+            try {
+              await github.rest.git.updateRef({ owner, repo, ref: `heads/${branch}`, sha: commit.sha, force: true });
+            } catch (e) {
+              if (e.status !== 422) throw e;
+              await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: commit.sha });
+            }
+            core.info(`Published ${tree.length} badges to ${branch} (${commit.sha})`);
