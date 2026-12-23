@@ -1,37 +1,53 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "docker:enableMajor",
-    "helpers:pinGitHubActionDigests",
-    ":timezone(Europe/Lisbon)",
-    ":automergeBranch",
-    ":disableRateLimiting",
-    ":dependencyDashboard",
-    ":semanticCommits",
-    "github>rafaribe/home-ops//.github/renovate/allowedVersions.json5",
-    "github>rafaribe/home-ops//.github/renovate/autoMerge.json5",
-    "github>rafaribe/home-ops//.github/renovate/clusters.json5",
-    "github>rafaribe/home-ops//.github/renovate/commitMessage.json5",
-    "github>rafaribe/home-ops//.github/renovate/customManagers.json5",
-    "github>rafaribe/home-ops//.github/renovate/grafanaDashboards.json5",
-    "github>rafaribe/home-ops//.github/renovate/groups.json5",
-    "github>rafaribe/home-ops//.github/renovate/labels.json5",
-    "github>rafaribe/home-ops//.github/renovate/packageRules.json5",
-    "github>rafaribe/home-ops//.github/renovate/semanticCommits.json5"
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    'docker:enableMajor',
+    'helpers:pinGitHubActionDigests',
+    ':timezone(Europe/Lisbon)',
+    ':automergeBranch',
+    ':disableRateLimiting',
+    ':dependencyDashboard',
+    ':semanticCommits',
+    'github>rafaribe/home-ops//.github/renovate/allowedVersions.json5',
+    'github>rafaribe/home-ops//.github/renovate/autoMerge.json5',
+    'github>rafaribe/home-ops//.github/renovate/clusters.json5',
+    'github>rafaribe/home-ops//.github/renovate/commitMessage.json5',
+    'github>rafaribe/home-ops//.github/renovate/customManagers.json5',
+    'github>rafaribe/home-ops//.github/renovate/grafanaDashboards.json5',
+    'github>rafaribe/home-ops//.github/renovate/groups.json5',
+    'github>rafaribe/home-ops//.github/renovate/labels.json5',
+    'github>rafaribe/home-ops//.github/renovate/packageRules.json5',
+    'github>rafaribe/home-ops//.github/renovate/semanticCommits.json5',
   ],
-  "onboarding": false,
-  "requireConfig": "ignored",
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
-  "suppressNotifications": ["prEditedNotification", "prIgnoreNotification"],
-  "ignorePaths": ["**/*.sops.*", "**/.archive/**",  "**/resources/**", "**/scripts/**"],
-  flux: {
-    managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml$/"]
+  onboarding: false,
+  requireConfig: 'ignored',
+  dependencyDashboard: {
+    title: 'Renovate Dashboard 🤖',
   },
-  "helm-values": {
-    managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml$/"]
+  suppressNotifications: [
+    'prEditedNotification',
+    'prIgnoreNotification',
+  ],
+  ignorePaths: [
+    '**/*.sops.*',
+    '**/.archive/**',
+    '**/resources/**',
+    '**/scripts/**',
+  ],
+  flux: {
+    managerFilePatterns: [
+      '/(^|/)kubernetes/.+\\.ya?ml$/',
+    ],
+  },
+  'helm-values': {
+    managerFilePatterns: [
+      '/(^|/)kubernetes/.+\\.ya?ml$/',
+    ],
   },
   kubernetes: {
-    managerFilePatterns: ["/(^|/)kubernetes/.+\\.ya?ml$/"]
+    managerFilePatterns: [
+      '/(^|/)kubernetes/.+\\.ya?ml$/',
+    ],
   },
 }
