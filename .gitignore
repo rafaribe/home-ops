@@ -67,4 +67,6 @@ report.md
 MANUAL_INTERVENTION.mdcluster-health-report.md
 post-merge-report.md
 .kiro/context/
+.kiro/agents/
 findings/
+.kiro/agents/home-ops.json
