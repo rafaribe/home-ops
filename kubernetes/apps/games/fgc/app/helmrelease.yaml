@@ -45,6 +45,7 @@ spec:
               PGID: "1000"
               TZ: Europe/Lisbon
               SCHEDULER_TIMEZONE: Europe/Lisbon
+              STORES: "steam,epic,prime,gog,microsoft,ubisoft"
               # Run every 12 hours; also fires once on startup
               SCHEDULER_HOURS: "12"
               RUN_ON_STARTUP: "true"
