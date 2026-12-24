@@ -35,6 +35,8 @@ spec:
                 cd /fgc
                 sed -i \
                   -e '/user_input =\|pw_input =\|submit =/s/self\.page\.find(/self.page.select(/' \
+                  -e '/user_input =\|submit =/s/div\[data-featuretarget="login"\]/form:has(input[type="password"])/' \
+                  -e '/pw_input =/s/input\[type="password"\]/form input[type="password"]/' \
                   -e "s/return { loggedIn: true, user: '' };/return { loggedIn: false, user: '' };/" \
                   src/stores/steam.py
                 exec /fgc/docker-entrypoint.sh python3 main.py
