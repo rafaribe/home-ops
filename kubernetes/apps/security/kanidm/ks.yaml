@@ -35,6 +35,7 @@ spec:
   components:
     - ../../../../components/kopiur/snapshot-only
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
   dependsOn:
     - name: external-secrets-stores
       namespace: external-secrets

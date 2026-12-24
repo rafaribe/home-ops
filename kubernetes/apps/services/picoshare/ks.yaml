@@ -41,3 +41,4 @@ spec:
   components:
     - ../../../../components/kopiur/backup
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover

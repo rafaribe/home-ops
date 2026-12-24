@@ -13,6 +13,7 @@ spec:
   components:
     - ../../../../components/kopiur/backup
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
   interval: 10m
   path: "./kubernetes/apps/media/stash/app"
   postBuild:

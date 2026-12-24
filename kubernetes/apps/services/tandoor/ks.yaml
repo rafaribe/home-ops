@@ -28,6 +28,7 @@ spec:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
   postBuild:
     substitute:
       KOPIUR_NAMESPACE: "services"

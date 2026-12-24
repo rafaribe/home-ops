@@ -12,6 +12,7 @@ spec:
   components:
     - ../../../../components/kopiur/backup
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
   dependsOn:
     - name: cloudnative-pg-cluster
       namespace: database

@@ -17,6 +17,7 @@ spec:
   components:
     - ../../../../components/kopiur/backup
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
   interval: 30m
   path: ./kubernetes/apps/system-controllers/reaplet/app
   postBuild:

@@ -13,6 +13,7 @@ spec:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
     - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
   dependsOn:
     - name: external-secrets-stores
       namespace: external-secrets
