@@ -24,8 +24,8 @@ spec:
         containers:
           app:
             image:
-              repository: onerahmet/openai-whisper-asr-webservice
-              tag: v1.11.0@sha256:ee1be3f75828d009517d1f27be2a6a52d0ca5e8e9f6a0d75ed65fd492fa25810
+              repository: ghcr.io/rafaribe/whisper
+              tag: v1.11.0@sha256:8d1d30a665b59541e5fc4819bdddb9aa3f54b921c9101521df28f12a60e40439
             env:
               TZ: Europe/Lisbon
               ASR_MODEL: small # tiny, base, small, medium, large, large-v1, large-v2 and large-v3
@@ -37,6 +37,12 @@ spec:
               limits:
                 memory: 3Gi
     defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -55,4 +61,4 @@ spec:
       cache:
         existingClaim: *app
         globalMounts:
-          - path: /root/.cache/whisper
+          - path: /home/whisper/.cache/whisper
