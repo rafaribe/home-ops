@@ -41,6 +41,15 @@ spec:
                   timeoutSeconds: 1
                   failureThreshold: 3
               readiness: *probes
+              startup:
+                <<: *probes
+                spec:
+                  httpGet:
+                    path: /
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 90
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

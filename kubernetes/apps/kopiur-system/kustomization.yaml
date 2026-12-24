@@ -9,3 +9,11 @@ components:
 resources:
   - ./namespace.yaml
   - ./kopiur/ks.yaml
+# The repository already owns kopiur-garage-creds in this namespace.
+patches:
+  - patch: |-
+      $patch: delete
+      apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      metadata:
+        name: kopiur-garage

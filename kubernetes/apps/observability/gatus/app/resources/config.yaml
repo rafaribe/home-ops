@@ -12,6 +12,11 @@ connectivity:
     target: 1.1.1.1:53
     interval: 1m
 endpoints:
+  - name: couchdb-http
+    group: internal
+    url: https://couchdb.rafaribe.com
+    interval: 1m
+    conditions: ["[STATUS] == 401"]
   - name: Cloudflare
     group: connectivity
     url: icmp://1.1.1.1

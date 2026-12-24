@@ -73,8 +73,6 @@ spec:
     route:
       app:
         annotations:
-          gatus.home-operations.com/endpoint: |-
-            conditions: ["[STATUS] == 401"]
           gethomepage.dev/description: CouchDB backend for Obsidian LiveSync
           gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Services
