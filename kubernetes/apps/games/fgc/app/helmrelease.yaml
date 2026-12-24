@@ -15,8 +15,7 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
 
-        # Runs as root — Chrome and TurboVNC require it.
-        # Use PUID/PGID to drop file-ownership to your user after launch.
+        # The entrypoint migrates profile ownership before dropping privileges.
         pod:
           securityContext:
             runAsUser: 0
@@ -28,8 +27,10 @@ spec:
           app:
             image:
               repository: ghcr.io/p-adamiec/free-games-claimer-remaster
-              tag: latest
+              tag: latest@sha256:5bfe5c95b539c38d5aa7b72ec45eb5837661047a645ee2442a57eaa4561e48ac
             env:
+              PUID: "1000"
+              PGID: "1000"
               TZ: Europe/Lisbon
               SCHEDULER_TIMEZONE: Europe/Lisbon
               # Run every 12 hours; also fires once on startup
