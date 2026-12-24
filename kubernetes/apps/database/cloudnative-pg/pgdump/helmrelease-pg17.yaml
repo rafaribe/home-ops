@@ -39,7 +39,7 @@ spec:
             image:
               repository: prodrigestivill/postgres-backup-local
               tag: 19-alpine@sha256:8307d188e229d32aa948927c53c0339f7a4fe807dd2f6003499b27493a525443
-            command: [/backup.sh]
+            command: [/bin/sh, /scripts/backup.sh]
             env:
               POSTGRES_DB_FILE: /config/db_list
               POSTGRES_EXTRA_OPTS: -Z9 --schema=public --blobs

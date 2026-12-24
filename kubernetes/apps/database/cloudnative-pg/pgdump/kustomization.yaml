@@ -11,6 +11,7 @@ configMapGenerator:
   - name: cloudnative-pg-postgres-pgdump-scripts
     files:
       - list_dbs.sh=./scripts/list_dbs.sh
+      - backup.sh=./scripts/backup.sh
 generatorOptions:
   disableNameSuffixHash: true
   annotations:

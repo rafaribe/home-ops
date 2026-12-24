@@ -6,8 +6,8 @@ set -o errexit
 OUTPUT_FILE="/config/db_list"
 export PGPASSWORD="$POSTGRES_PASSWORD"
 
-# Dump Docmost last so its damaged pg_trgm catalog cannot block other databases.
-psql -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER -t -c "SELECT datname FROM pg_database WHERE datistemplate = false ORDER BY datname = 'docmost', datname;" | \
+# Simpler query that just lists databases
+psql -h $POSTGRES_HOST -p $POSTGRES_PORT -U $POSTGRES_USER -t -c "SELECT datname FROM pg_database WHERE datistemplate = false;" | \
 grep -v '^$' | \
 while read -r dbname; do
     skip=false
