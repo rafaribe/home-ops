@@ -1,0 +1,9 @@
+# Keep existing EPHEMERAL mount and workload isolation defaults on this cluster.
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+$patch: delete

@@ -22,8 +22,12 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "26 17 * * *"
+      KOPIUR_QUICK: "33 1,7,13,19 * * *"
       APP: *app
       KOPIUR_CAPACITY: 1Gi
       CLAIM: lubelog-v2
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

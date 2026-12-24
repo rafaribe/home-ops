@@ -12,6 +12,7 @@ spec:
   components:
     - ../../../../components/dragonfly
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: external-secrets-stores
       namespace: external-secrets
@@ -23,6 +24,9 @@ spec:
   path: ./kubernetes/apps/services/safebucket/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "50 19 * * *"
+      KOPIUR_QUICK: "1 4,10,16,22 * * *"
       APP: *app
       KOPIUR_CAPACITY: 5Gi
   prune: true

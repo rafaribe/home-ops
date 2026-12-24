@@ -1,0 +1,6 @@
+machine:
+  network:
+    extraHostEntries:
+      - ip: 10.0.1.20
+        aliases:
+          - main.home.arpa

@@ -26,6 +26,9 @@ spec:
   path: ./kubernetes/apps/services/kitchenowl/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "50 16 * * *"
+      KOPIUR_QUICK: "57 0,6,12,18 * * *"
       APP: *app
       APP_GID: "1000"
       APP_UID: "1000"
@@ -47,3 +50,4 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

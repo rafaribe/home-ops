@@ -12,6 +12,7 @@ spec:
       app.kubernetes.io/name: memory-mcp
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system
@@ -20,6 +21,9 @@ spec:
   path: ./kubernetes/apps/ai/mcp-servers/memory
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "ai"
+      KOPIUR_FULL: "2 0 * * *"
+      KOPIUR_QUICK: "1 2,8,14,20 * * *"
       APP: memory-mcp
       KOPIUR_CAPACITY: 1Gi
   prune: true

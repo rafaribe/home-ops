@@ -22,12 +22,16 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "2 9 * * *"
+      KOPIUR_QUICK: "5 5,11,17,23 * * *"
       APP: *app
       CLAIM: jellyfin-v2
       KOPIUR_CAPACITY: 10Gi
       GATUS_SUBDOMAIN: jellyfin
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

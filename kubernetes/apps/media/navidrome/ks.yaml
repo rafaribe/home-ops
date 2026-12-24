@@ -26,7 +26,11 @@ spec:
       namespace: rook-ceph
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "8 11 * * *"
+      KOPIUR_QUICK: "11 1,7,13,19 * * *"
       APP: *app
       KOPIUR_CAPACITY: 5Gi

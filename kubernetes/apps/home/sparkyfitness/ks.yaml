@@ -28,11 +28,15 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "home"
+      KOPIUR_FULL: "32 7 * * *"
+      KOPIUR_QUICK: "35 3,9,15,21 * * *"
       APP: *app
       KOPIUR_CAPACITY: 2Gi
       GATUS_SUBDOMAIN: sparkyfitness
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system
@@ -68,11 +72,15 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "home"
+      KOPIUR_FULL: "50 7 * * *"
+      KOPIUR_QUICK: "53 3,9,15,21 * * *"
       APP: *app
       KOPIUR_CAPACITY: 2Gi
       GATUS_SUBDOMAIN: sparkyfitness
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

@@ -1,0 +1,21 @@
+customization:
+    extraKernelArgs:
+        - -init_on_alloc
+        - -selinux
+        - apparmor=0
+        - init_on_alloc=0
+        - init_on_free=0
+        - amd_iommu=on
+        - iommu=pt
+        - pcie_aspm=off
+        - mitigations=off
+        - security=none
+        - talos.auditd.disabled=1
+    systemExtensions:
+        officialExtensions:
+            - siderolabs/i915
+            - siderolabs/intel-ucode
+            - siderolabs/mei
+            - siderolabs/binfmt-misc
+            - siderolabs/util-linux-tools
+            - siderolabs/nfsrahead

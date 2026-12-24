@@ -1,0 +1,6 @@
+/output/
+/clusterconfig/*
+!/clusterconfig/.gitignore
+/talosconfig
+/kubeconfig
+/secrets.yaml

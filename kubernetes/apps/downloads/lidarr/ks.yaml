@@ -28,7 +28,11 @@ spec:
       namespace: rook-ceph
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "44 2 * * *"
+      KOPIUR_QUICK: "43 4,10,16,22 * * *"
       APP: *app
       GATUS_SUBDOMAIN: lidarr

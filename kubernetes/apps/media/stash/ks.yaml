@@ -12,10 +12,14 @@ spec:
       app.kubernetes.io/name: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   interval: 10m
   path: "./kubernetes/apps/media/stash/app"
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "20 12 * * *"
+      KOPIUR_QUICK: "27 2,8,14,20 * * *"
       APP: *app
       KOPIUR_CAPACITY: 10Gi
   prune: true

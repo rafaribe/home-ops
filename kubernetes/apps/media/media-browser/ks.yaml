@@ -21,11 +21,15 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "32 10 * * *"
+      KOPIUR_QUICK: "35 0,6,12,18 * * *"
       APP: *app
       CLAIM: media-browser
       GATUS_SUBDOMAIN: media
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

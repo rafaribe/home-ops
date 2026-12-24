@@ -12,6 +12,7 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: external-secrets-stores
       namespace: external-secrets
@@ -25,6 +26,9 @@ spec:
   path: "./kubernetes/apps/services/karakeep/app"
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "32 16 * * *"
+      KOPIUR_QUICK: "39 0,6,12,18 * * *"
       APP: *app
       KANIDM_APP_ICON: https://cdn.jsdelivr.net/gh/selfhst/icons/png/karakeep.png
       KANIDM_CLIENT_ID_KEY: OAUTH_CLIENT_ID

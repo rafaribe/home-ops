@@ -25,6 +25,9 @@ spec:
   path: ./kubernetes/apps/ai/open-webui/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "ai"
+      KOPIUR_FULL: "56 0 * * *"
+      KOPIUR_QUICK: "55 2,8,14,20 * * *"
       APP: *app
       GATUS_SUBDOMAIN: chat
       KANIDM_APP_ICON: https://cdn.jsdelivr.net/gh/selfhst/icons/png/open-webui.png
@@ -44,3 +47,4 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

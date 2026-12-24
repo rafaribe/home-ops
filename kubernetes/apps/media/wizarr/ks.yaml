@@ -27,7 +27,11 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "56 12 * * *"
+      KOPIUR_QUICK: "3 3,9,15,21 * * *"
       APP: *app
       GATUS_SUBDOMAIN: join
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

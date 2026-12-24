@@ -40,7 +40,7 @@ This repository holds the code for my home infrastructure: a mixed amd64/arm64 K
 
 ### Bootstrap
 
-1. **Talos:** [talhelper](https://github.com/budimanjojo/talhelper) renders machine configs from [`talos/talconfig.yaml`](talos/talconfig.yaml), with secrets in SOPS-encrypted `talenv` and `talsecret` files. `talosctl` applies them to each node.
+1. **Talos:** [TOPF](https://github.com/postfinance/topf) renders [the node inventory](talos/topf.yaml) and patches using the SOPS-encrypted cluster secrets. See the [Talos workflow](talos/README.md) for validation, dry runs and upgrades.
 2. **Integrations:** [`talos/integrations/helmfile.fish`](talos/integrations/helmfile.fish) uses [Helmfile](https://github.com/helmfile/helmfile) to install the CRDs and the minimum needed to get the cluster on its feet: Cilium, CoreDNS, kubelet-csr-approver, Spegel and the Flux Operator.
 3. **Flux:** the `flux-instance` points Flux at this repository, and from then on Flux manages everything, including the components installed in step 2.
 
@@ -53,7 +53,7 @@ Flux watches [`kubernetes/flux/cluster`](kubernetes/flux/cluster), which recursi
 ├── 📁 apps         # applications, grouped by namespace
 ├── 📁 components   # reusable kustomize components
 └── 📁 flux         # flux entry point
-📁 talos            # talhelper config, patches and bootstrap helmfiles
+📁 talos            # TOPF inventory, schematics, patches and bootstrap helmfiles
 📁 terraform        # cloudflare, authentik, servarr, proxmox and talos
 📁 .taskfiles       # task runner recipes (flux, rook, volsync, ...)
 ```
@@ -122,7 +122,7 @@ The Ceph cluster has about 6 TB of raw capacity. Bulk media sits on a [TrueNAS S
 | Tool | Purpose |
 |---|---|
 | [task](https://taskfile.dev) | Day-to-day recipes in [`Taskfile.yml`](Taskfile.yml) and [`.taskfiles`](.taskfiles) |
-| [talhelper](https://github.com/budimanjojo/talhelper) / `talosctl` | Generate and apply Talos configs |
+| [TOPF](https://github.com/postfinance/topf) / `talosctl` | Generate and apply Talos configs |
 | [sops](https://github.com/getsops/sops) + [age](https://github.com/FiloSottile/age) | Encrypt the secrets that have to live in git |
 | [pre-commit](https://pre-commit.com) | Keep YAML and shell scripts consistent |
 | [flux-local](https://github.com/allenporter/flux-local) | Test and diff Flux manifests locally |

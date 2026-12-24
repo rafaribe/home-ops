@@ -21,6 +21,9 @@ spec:
   path: "./kubernetes/apps/services/mealie/app"
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "44 17 * * *"
+      KOPIUR_QUICK: "51 1,7,13,19 * * *"
       APP: *app
       GATUS_SUBDOMAIN: mealie
       KANIDM_APP_ICON: https://cdn.jsdelivr.net/gh/selfhst/icons/png/mealie.png
@@ -39,3 +42,4 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

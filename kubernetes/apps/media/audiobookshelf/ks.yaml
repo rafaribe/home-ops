@@ -28,6 +28,9 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "26 8 * * *"
+      KOPIUR_QUICK: "29 4,10,16,22 * * *"
       APP: *app
       KOPIUR_CAPACITY: 2Gi
       GATUS_SUBDOMAIN: audiobookshelf
@@ -39,4 +42,5 @@ spec:
       KANIDM_REDIRECT_PATH: auth/openid/callback
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
     - ../../../../components/kanidm

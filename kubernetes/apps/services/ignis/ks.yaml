@@ -21,11 +21,15 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "14 16 * * *"
+      KOPIUR_QUICK: "21 0,6,12,18 * * *"
       APP: *app
       GATUS_SUBDOMAIN: obsidian
       KOPIUR_CAPACITY: 10Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

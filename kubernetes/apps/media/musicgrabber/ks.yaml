@@ -17,6 +17,9 @@ spec:
   path: ./kubernetes/apps/media/musicgrabber/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "50 10 * * *"
+      KOPIUR_QUICK: "53 0,6,12,18 * * *"
       APP: *app
   prune: true
   sourceRef:
@@ -28,3 +31,4 @@ spec:
   wait: false
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

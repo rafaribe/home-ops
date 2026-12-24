@@ -1,0 +1,5 @@
+machine:
+  nodeLabels:
+    topology.kubernetes.io/region: main
+    topology.kubernetes.io/zone: w
+    node-role.kubernetes.io/worker: ""

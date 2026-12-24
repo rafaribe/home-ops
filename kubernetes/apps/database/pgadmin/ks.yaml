@@ -22,6 +22,9 @@ spec:
   path: ./kubernetes/apps/database/pgadmin/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "database"
+      KOPIUR_FULL: "32 1 * * *"
+      KOPIUR_QUICK: "31 3,9,15,21 * * *"
       APP: *app
       CLAIM: pgadmin-v2
       GATUS_SUBDOMAIN: pg
@@ -45,3 +48,5 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover

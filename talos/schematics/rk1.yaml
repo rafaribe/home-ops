@@ -1,0 +1,11 @@
+overlay:
+    image: siderolabs/sbc-rockchip
+    name: turingrk1
+customization:
+    extraKernelArgs:
+        - net.ifnames=0
+    systemExtensions:
+        officialExtensions:
+            - siderolabs/rockchip-rknn
+            - siderolabs/util-linux-tools
+            - siderolabs/nfsrahead

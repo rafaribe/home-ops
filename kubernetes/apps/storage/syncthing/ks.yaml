@@ -20,10 +20,14 @@ spec:
   wait: false
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "storage"
+      KOPIUR_FULL: "38 21 * * *"
+      KOPIUR_QUICK: "49 5,11,17,23 * * *"
       APP: *app
   components:
     - ../../../../components/nfs-scaler
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

@@ -28,7 +28,11 @@ spec:
       namespace: kopiur-system
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "games"
+      KOPIUR_FULL: "20 6 * * *"
+      KOPIUR_QUICK: "23 2,8,14,20 * * *"
       APP: *app
       KOPIUR_CAPACITY: 5Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

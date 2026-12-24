@@ -27,8 +27,12 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "44 20 * * *"
+      KOPIUR_QUICK: "55 4,10,16,22 * * *"
       APP: *app
       HOSTNAME: tandoor.rafaribe.com
       APP_UID: "1000"

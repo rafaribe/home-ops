@@ -1,0 +1,8 @@
+customization:
+    systemExtensions:
+        officialExtensions:
+            - siderolabs/i915
+            - siderolabs/intel-ucode
+            - siderolabs/binfmt-misc
+            - siderolabs/util-linux-tools
+            - siderolabs/iscsi-tools

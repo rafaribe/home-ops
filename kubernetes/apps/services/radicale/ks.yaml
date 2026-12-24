@@ -19,12 +19,16 @@ spec:
   interval: 10m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "32 19 * * *"
+      KOPIUR_QUICK: "43 3,9,15,21 * * *"
       APP: *app
       CLAIM: "radicale-data-v2"
       APP_UID: "1000"
       APP_GID: "1000"
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

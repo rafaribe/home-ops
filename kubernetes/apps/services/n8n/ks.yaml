@@ -20,9 +20,13 @@ spec:
   wait: false
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "2 18 * * *"
+      KOPIUR_QUICK: "13 2,8,14,20 * * *"
       APP: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

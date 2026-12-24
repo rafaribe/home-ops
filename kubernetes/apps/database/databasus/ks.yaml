@@ -23,7 +23,14 @@ spec:
   interval: 10m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "database"
+      KOPIUR_FULL: "14 1 * * *"
+      KOPIUR_QUICK: "13 3,9,15,21 * * *"
       APP: *app
+      KOPIUR_REPO_UID: "999"
+      KOPIUR_REPO_GID: "999"
       KOPIUR_CAPACITY: 1Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover

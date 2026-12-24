@@ -27,8 +27,12 @@ spec:
       namespace: rook-ceph
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "20 21 * * *"
+      KOPIUR_QUICK: "31 5,11,17,23 * * *"
       APP: *app
       GATUS_SUBDOMAIN: trek
       KOPIUR_CAPACITY: 5Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

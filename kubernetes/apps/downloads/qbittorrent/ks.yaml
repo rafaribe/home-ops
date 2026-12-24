@@ -18,12 +18,16 @@ spec:
   timeout: 3m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "38 3 * * *"
+      KOPIUR_QUICK: "37 5,11,17,23 * * *"
       APP: *app
       GATUS_SUBDOMAIN: qb
       CLAIM: qbittorrent
       KOPIUR_CAPACITY: 2Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system
@@ -50,12 +54,16 @@ spec:
   timeout: 3m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "56 3 * * *"
+      KOPIUR_QUICK: "55 5,11,17,23 * * *"
       APP: *app
       GATUS_SUBDOMAIN: qbp
       CLAIM: qbittorrent-private
       KOPIUR_CAPACITY: 2Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

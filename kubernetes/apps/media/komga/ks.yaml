@@ -25,7 +25,11 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "media"
+      KOPIUR_FULL: "56 9 * * *"
+      KOPIUR_QUICK: "59 5,11,17,23 * * *"
       APP: *app
       KOPIUR_CAPACITY: 20Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

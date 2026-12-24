@@ -30,8 +30,12 @@ spec:
       namespace: rook-ceph
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "8 14 * * *"
+      KOPIUR_QUICK: "15 4,10,16,22 * * *"
       APP: *appname
       CLAIM: actual-data
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
     - ../../../../components/dragonfly

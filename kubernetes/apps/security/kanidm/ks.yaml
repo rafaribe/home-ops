@@ -34,6 +34,7 @@ spec:
       app.kubernetes.io/name: *app
   components:
     - ../../../../components/kopiur/snapshot-only
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: external-secrets-stores
       namespace: external-secrets
@@ -44,6 +45,9 @@ spec:
   path: ./kubernetes/apps/security/kanidm/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "security"
+      KOPIUR_FULL: "50 13 * * *"
+      KOPIUR_QUICK: "57 3,9,15,21 * * *"
       APP: *app
       CLAIM: kanidm-data-kanidm-default-0
     substituteFrom:

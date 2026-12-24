@@ -33,7 +33,11 @@ spec:
       namespace: external-secrets
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "14 19 * * *"
+      KOPIUR_QUICK: "25 3,9,15,21 * * *"
       APP: *app
       KOPIUR_CAPACITY: 5Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

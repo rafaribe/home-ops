@@ -27,11 +27,15 @@ spec:
   targetNamespace: services
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "2 21 * * *"
+      KOPIUR_QUICK: "13 5,11,17,23 * * *"
       APP: *app
       KOPIUR_CAPACITY: 1Gi
       GATUS_SUBDOMAIN: tl
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

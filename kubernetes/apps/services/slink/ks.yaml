@@ -20,6 +20,9 @@ spec:
   path: ./kubernetes/apps/services/slink/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "8 20 * * *"
+      KOPIUR_QUICK: "19 4,10,16,22 * * *"
       APP: *app
       KOPIUR_CAPACITY: 5Gi
   prune: true
@@ -32,3 +35,4 @@ spec:
   timeout: 3m
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

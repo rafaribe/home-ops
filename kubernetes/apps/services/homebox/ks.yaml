@@ -21,10 +21,14 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "38 15 * * *"
+      KOPIUR_QUICK: "45 5,11,17,23 * * *"
       APP: *app
       GATUS_SUBDOMAIN: homebox
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

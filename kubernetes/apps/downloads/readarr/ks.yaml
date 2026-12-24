@@ -18,9 +18,13 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "32 4 * * *"
+      KOPIUR_QUICK: "31 0,6,12,18 * * *"
       APP: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

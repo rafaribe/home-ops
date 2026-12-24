@@ -1,0 +1,42 @@
+---
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: Repository
+metadata:
+  name: ${APP}
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  backend:
+    filesystem:
+      path: /repository
+      volume:
+        nfs:
+          server: truenas.rafaribe.com
+          path: /mnt/tank/kopia/${KOPIUR_NAMESPACE}/${APP}
+  encryption:
+    passwordSecretRef:
+      name: kopiur-${APP}
+      key: KOPIA_PASSWORD
+  create:
+    enabled: true
+  identityDefaults:
+    hostnameExpr: namespace
+    usernameExpr: policyName
+  moverDefaults:
+    podSecurityContext:
+      runAsUser: ${KOPIUR_REPO_UID:=${KOPIUR_PUID:=1000}}
+      runAsGroup: ${KOPIUR_REPO_GID:=${KOPIUR_PGID:=1000}}
+      fsGroup: ${KOPIUR_REPO_GID:=${KOPIUR_PGID:=1000}}
+      fsGroupChangePolicy: OnRootMismatch
+  maintenance:
+    enabled: true
+    takeoverPolicy: Never
+    schedule:
+      full:
+        cron: "${KOPIUR_FULL}"
+        timezone: UTC
+      quick:
+        cron: "${KOPIUR_QUICK}"
+        timezone: UTC
+  onNamespaceDelete: Orphan
+  mode: ReadWrite

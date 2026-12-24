@@ -22,6 +22,9 @@ spec:
   path: ./kubernetes/apps/games/romm/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "games"
+      KOPIUR_FULL: "38 6 * * *"
+      KOPIUR_QUICK: "41 2,8,14,20 * * *"
       APP: *app
       GATUS_SUBDOMAIN: romm
       KANIDM_APP_ICON: https://cdn.jsdelivr.net/gh/selfhst/icons/png/romm.png
@@ -41,4 +44,5 @@ spec:
   components:
     - ../../../../components/kanidm
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
     - ../../../../components/dragonfly

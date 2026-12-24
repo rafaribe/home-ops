@@ -29,7 +29,11 @@ spec:
       namespace: rook-ceph
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "50 4 * * *"
+      KOPIUR_QUICK: "49 0,6,12,18 * * *"
       APP: *appname
       CLAIM: recyclarr
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

@@ -34,6 +34,9 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "56 18 * * *"
+      KOPIUR_QUICK: "7 3,9,15,21 * * *"
       APP: *app
       APP_UID: "1000"
       APP_GID: "1000"
@@ -47,5 +50,6 @@ spec:
       KANIDM_REDIRECT_PATH: accounts/oidc/kanidm/login/callback/
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
     - ../../../../components/dragonfly
     - ../../../../components/kanidm

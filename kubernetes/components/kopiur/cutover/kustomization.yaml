@@ -1,0 +1,31 @@
+---
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      group: kopiur.home-operations.com
+      kind: SnapshotSchedule
+      name: '\$\{APP\}'
+    patch: |-
+      - op: replace
+        path: /spec/policyRef/name
+        value: ${APP}-isolated
+  - target:
+      group: kopiur.home-operations.com
+      kind: Restore
+      name: '\$\{APP\}'
+    patch: |-
+      - op: replace
+        path: /spec/source/fromPolicy/name
+        value: ${APP}-isolated
+      - op: remove
+        path: /spec/credentialProjection
+  # After bootstrap, a missing format blob must not create an empty repository.
+  - target:
+      group: kopiur.home-operations.com
+      kind: Repository
+      name: '\$\{APP\}'
+    patch: |-
+      - op: replace
+        path: /spec/create/enabled
+        value: false

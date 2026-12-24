@@ -11,6 +11,7 @@ spec:
       app.kubernetes.io/name: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system
@@ -20,6 +21,9 @@ spec:
   path: "./kubernetes/apps/services/atuin/app"
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "2 15 * * *"
+      KOPIUR_QUICK: "9 5,11,17,23 * * *"
       APP: *app
       DB_NAME: atuin
       DB_USER: atuin

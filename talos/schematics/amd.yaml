@@ -1,0 +1,9 @@
+customization:
+    systemExtensions:
+        officialExtensions:
+            - siderolabs/amd-ucode
+            - siderolabs/binfmt-misc
+            - siderolabs/util-linux-tools
+            - siderolabs/iscsi-tools
+            - siderolabs/nfsrahead
+            - siderolabs/nvme-cli

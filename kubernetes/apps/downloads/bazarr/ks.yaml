@@ -31,10 +31,15 @@ spec:
       namespace: rook-ceph
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "26 2 * * *"
+      KOPIUR_QUICK: "25 4,10,16,22 * * *"
       APP: *appname
       CLAIM: bazarr
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
+    - ../../../../components/kopiur/cutover
 ---
 # yaml-language-server: $schema=https://kube-schemas.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -57,9 +62,13 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "2 6 * * *"
+      KOPIUR_QUICK: "5 2,8,14,20 * * *"
       APP: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

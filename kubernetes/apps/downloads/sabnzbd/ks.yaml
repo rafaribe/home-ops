@@ -18,10 +18,14 @@ spec:
   timeout: 3m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "8 5 * * *"
+      KOPIUR_QUICK: "7 1,7,13,19 * * *"
       APP: *app
       KOPIUR_CAPACITY: 10Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

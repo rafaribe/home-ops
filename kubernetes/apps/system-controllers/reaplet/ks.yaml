@@ -16,10 +16,14 @@ spec:
       namespace: rook-ceph
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   interval: 30m
   path: ./kubernetes/apps/system-controllers/reaplet/app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "system-controllers"
+      KOPIUR_FULL: "56 21 * * *"
+      KOPIUR_QUICK: "7 0,6,12,18 * * *"
       APP: *app
       KOPIUR_CAPACITY: 1Gi
   prune: true

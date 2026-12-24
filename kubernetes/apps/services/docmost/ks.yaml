@@ -20,9 +20,13 @@ spec:
   interval: 10m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "services"
+      KOPIUR_FULL: "20 15 * * *"
+      KOPIUR_QUICK: "27 5,11,17,23 * * *"
       APP: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
     - ../../../../components/dragonfly
   dependsOn:
     - name: kopiur

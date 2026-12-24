@@ -32,11 +32,15 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "home"
+      KOPIUR_FULL: "56 6 * * *"
+      KOPIUR_QUICK: "59 2,8,14,20 * * *"
       APP: *app
       GATUS_SUBDOMAIN: hass
       KOPIUR_CAPACITY: 20Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

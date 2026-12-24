@@ -28,7 +28,11 @@ spec:
       namespace: rook-ceph
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "downloads"
+      KOPIUR_FULL: "26 5 * * *"
+      KOPIUR_QUICK: "25 1,7,13,19 * * *"
       APP: *app
       GATUS_SUBDOMAIN: slskd

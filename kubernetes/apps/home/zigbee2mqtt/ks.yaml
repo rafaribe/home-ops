@@ -22,11 +22,15 @@ spec:
       app.kubernetes.io/name: *app
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "home"
+      KOPIUR_FULL: "8 8 * * *"
+      KOPIUR_QUICK: "11 4,10,16,22 * * *"
       APP: *app
       KOPIUR_CAPACITY: 1Gi
       GATUS_SUBDOMAIN: zigbee2mqtt
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
   dependsOn:
     - name: kopiur
       namespace: kopiur-system

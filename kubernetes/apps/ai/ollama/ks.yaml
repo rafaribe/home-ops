@@ -28,10 +28,14 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "ai"
+      KOPIUR_FULL: "20 0 * * *"
+      KOPIUR_QUICK: "19 2,8,14,20 * * *"
       APP: *app
       KOPIUR_CAPACITY: 1Gi
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository
 ---
 # yaml-language-server: $schema=https://ks.hsn.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -64,6 +68,10 @@ spec:
   timeout: 5m
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "ai"
+      KOPIUR_FULL: "38 0 * * *"
+      KOPIUR_QUICK: "37 2,8,14,20 * * *"
       APP: *app
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

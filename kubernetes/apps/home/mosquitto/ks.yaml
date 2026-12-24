@@ -28,9 +28,13 @@ spec:
       namespace: rook-ceph
   postBuild:
     substitute:
+      KOPIUR_NAMESPACE: "home"
+      KOPIUR_FULL: "14 7 * * *"
+      KOPIUR_QUICK: "17 3,9,15,21 * * *"
       APP: *appname
       APP_UID: "1000"
       APP_GID: "1000"
       CLAIM: mosquitto
   components:
     - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/repository

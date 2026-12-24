@@ -1,0 +1,96 @@
+---
+clusterName: main
+clusterEndpoint: https://10.0.1.20:6443
+# renovate: depName=ghcr.io/siderolabs/installer datasource=docker
+talosVersion: v1.14.9
+# renovate: depName=ghcr.io/siderolabs/kubelet datasource=docker
+kubernetesVersion: v1.36.3
+secretsPath: talsecret.sops.yaml
+schematicId: "@schematics/intel.yaml"
+
+nodes:
+  - host: srv-01.home.arpa
+    ip: 10.0.1.1
+    role: worker
+    classes: [x86]
+    data:
+      mac: "10:c3:7b:1d:d6:f4"
+      diskSelector: {wwid: naa.5002538d7025e8be}
+  - host: srv-02.home.arpa
+    ip: 10.0.1.2
+    role: control-plane
+    schematicId: "@schematics/control-plane.yaml"
+    data:
+      mac: "18:66:da:29:9f:9d"
+      diskSelector: {wwid: naa.502b2a201d1c1b1a}
+  - host: srv-03.home.arpa
+    ip: 10.0.1.3
+    role: control-plane
+    schematicId: "@schematics/control-plane.yaml"
+    data:
+      mac: "18:66:da:3c:a4:86"
+      diskSelector: {wwid: naa.502b2a201d1c1b1a}
+  - host: srv-04.home.arpa
+    ip: 10.0.1.4
+    role: worker
+    classes: [x86]
+    data:
+      mac: "50:7b:9d:d3:95:a3"
+      diskSelector: {model: WDC*, size: <= 250 GB, type: ssd}
+  - host: srv-05.home.arpa
+    ip: 10.0.1.5
+    role: worker
+    classes: [x86]
+    data:
+      mac: "00:1e:06:45:43:3e"
+      diskSelector: {wwid: eui.6479a73121231918}
+  - host: srv-06.home.arpa
+    ip: 10.0.1.6
+    role: worker
+    classes: [x86]
+    data:
+      mac: "00:e0:4c:2f:6b:76"
+      diskSelector: {model: UDSS*, size: <= 520 GB, type: ssd}
+  - host: srv-07.home.arpa
+    ip: 10.0.1.7
+    role: control-plane
+    schematicId: "@schematics/control-plane.yaml"
+    data:
+      mac: "00:e0:4c:2f:6b:41"
+      diskSelector: {model: UDSS*, size: <= 520 GB, type: ssd}
+  - host: srv-08.home.arpa
+    ip: 10.0.1.12
+    role: worker
+    classes: [x86]
+    schematicId: "@schematics/amd.yaml"
+    data:
+      mac: "68:1d:ef:5d:60:18"
+      diskSelector: {size: <= 520 GB, type: ssd, wwid: nvme.1e4b-5942425730303834353954-4739333245332035313247-00000001}
+  - host: tpi-1.home.arpa
+    ip: 10.0.1.8
+    role: worker
+    classes: [rk1]
+    schematicId: "@schematics/rk1.yaml"
+    data:
+      mac: "ca:d1:4d:b4:f9:bd"
+  - host: tpi-2.home.arpa
+    ip: 10.0.1.9
+    role: worker
+    classes: [rk1]
+    schematicId: "@schematics/rk1.yaml"
+    data:
+      mac: "1e:66:39:1d:77:c0"
+  - host: tpi-3.home.arpa
+    ip: 10.0.1.10
+    role: worker
+    classes: [rk1]
+    schematicId: "@schematics/rk1.yaml"
+    data:
+      mac: "8e:56:66:61:bf:36"
+  - host: tpi-4.home.arpa
+    ip: 10.0.1.14
+    role: worker
+    classes: [rk1]
+    schematicId: "@schematics/rk1.yaml"
+    data:
+      mac: "8e:a1:08:d0:12:5c"

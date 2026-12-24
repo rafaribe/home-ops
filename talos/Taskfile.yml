@@ -1,0 +1,48 @@
+---
+version: "3"
+
+tasks:
+  validate:
+    desc: Render and validate all target machine configurations offline
+    cmds:
+      - |
+        set -eu
+        dir=$(mktemp -d)
+        trap 'rm -rf "$dir"' EXIT
+        topf render -o "$dir"
+        for config in "$dir"/*.yaml; do
+          talosctl validate --mode metal --config "$config"
+        done
+
+  diff:
+    desc: Preview a single node or all commissioned nodes
+    env:
+      FILTER: '{{if .NODE}}^{{.NODE}}{{else}}^(srv-0[2-8]|tpi-[1-4]){{end}}\.home\.arpa$'
+    cmds:
+      - |
+        status=0
+        topf --nodes-filter "$FILTER" apply --dry-run || status=$?
+        # TOPF returns 2 when the dry run found changes.
+        if [ "$status" != 2 ]; then exit "$status"; fi
+
+  apply:
+    desc: Apply configuration to one node with a confirmation prompt
+    requires:
+      vars: [NODE]
+    env:
+      TARGET: '{{.NODE}}'
+    cmds:
+      - |
+        case "$TARGET" in srv-0[1-8]|tpi-[1-4]) ;; *) echo "Expected a short node name" >&2; exit 1 ;; esac
+        topf --confirm --nodes-filter "^${TARGET}\.home\.arpa$" apply
+
+  upgrade:
+    desc: Upgrade one node to the declared Talos version and schematic
+    requires:
+      vars: [NODE]
+    env:
+      TARGET: '{{.NODE}}'
+    cmds:
+      - |
+        case "$TARGET" in srv-0[1-8]|tpi-[1-4]) ;; *) echo "Expected a short node name" >&2; exit 1 ;; esac
+        topf --confirm --nodes-filter "^${TARGET}\.home\.arpa$" upgrade
