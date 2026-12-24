@@ -28,6 +28,16 @@ spec:
             image:
               repository: ghcr.io/p-adamiec/free-games-claimer-remaster
               tag: latest@sha256:5bfe5c95b539c38d5aa7b72ec45eb5837661047a645ee2442a57eaa4561e48ac
+            # Temporary fix for upstream steam.py. nodriver.find searches text.
+            command: ["/bin/sh", "-ec"]
+            args:
+              - |
+                cd /fgc
+                sed -i \
+                  -e '/user_input =\|pw_input =\|submit =/s/self\.page\.find(/self.page.select(/' \
+                  -e "s/return { loggedIn: true, user: '' };/return { loggedIn: false, user: '' };/" \
+                  src/stores/steam.py
+                exec /fgc/docker-entrypoint.sh python3 main.py
             env:
               PUID: "1000"
               PGID: "1000"
