@@ -16,6 +16,13 @@ spec:
       template:
         spec:
           restartPolicy: Never
+          hostAliases:
+            - ip: "10.0.0.6"
+              hostnames: ["truenas.rafaribe.com"]
+          tolerations:
+            - key: kubernetes.io/arch
+              value: arm64
+              effect: NoSchedule
           automountServiceAccountToken: false
           securityContext:
             runAsNonRoot: true

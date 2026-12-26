@@ -1,7 +1,8 @@
 # TrueNAS GUI certificate sync
 
 Targets TrueNAS SCALE 25.10 at https://truenas.rafaribe.com on port 443.
-Cluster DNS must resolve this hostname directly to the NAS. The job checks
+The pod maps this hostname to 10.0.0.6 in cronjob.yaml. Update hostAliases if
+the NAS address changes. The job checks
 the certificate served there and sends the wildcard private key to that host.
 
 ## Before deploying

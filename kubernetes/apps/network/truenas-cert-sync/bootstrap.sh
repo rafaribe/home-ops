@@ -13,5 +13,13 @@ kubectl -n network create job "$job" --from=cronjob/truenas-cert-sync --dry-run=
     {\"op\":\"add\",\"path\":\"/spec/ttlSecondsAfterFinished\",\"value\":3600}
   ]" -o yaml |
   kubectl -n network create -f -
-kubectl -n network logs -f "job/$job" --pod-running-timeout=120s
-kubectl -n network wait --for=condition=complete "job/$job" --timeout=30s
+for ((attempt=0; attempt<90; attempt++)); do
+  status=$(kubectl -n network get job "$job" -o jsonpath='{.status.conditions[?(@.status=="True")].type}')
+  case "$status" in
+    *Complete*) kubectl -n network logs "job/$job"; exit 0 ;;
+    *Failed*) kubectl -n network logs "job/$job"; exit 1 ;;
+  esac
+  sleep 3
+done
+echo "Check status of job/$job" >&2
+exit 1
