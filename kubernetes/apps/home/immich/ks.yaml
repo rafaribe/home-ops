@@ -30,7 +30,7 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  timeout: 1m
+  timeout: 5m
   wait: true
   components:
     - ../../../../components/dragonfly
