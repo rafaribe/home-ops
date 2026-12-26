@@ -9,6 +9,8 @@ spec:
     kind: OCIRepository
     name: cilium
   interval: 1h
+  # Roll one node at a time, including the slower ARM boards.
+  timeout: 15m
   values:
     updateStrategy:
       rollingUpdate:
