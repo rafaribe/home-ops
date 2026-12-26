@@ -11,3 +11,4 @@ resources:
   - ./certificates/ks.yaml
   - ./envoy-gateway/ks.yaml
   - ./external-dns/ks.yaml
+  - ./truenas-cert-sync/ks.yaml
