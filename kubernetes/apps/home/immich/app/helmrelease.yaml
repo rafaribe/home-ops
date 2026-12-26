@@ -22,7 +22,7 @@ spec:
 
     controllers:
       server:
-        strategy: RollingUpdate
+        strategy: Recreate
         annotations:
           glance/description: Photo library and management
           glance/icon: di:immich
@@ -162,6 +162,12 @@ spec:
           REDIS_PORT: "6379"
 
     persistence:
+      server-cache:
+        type: emptyDir
+        advancedMounts:
+          server:
+            main:
+              - path: /cache
       library:
         type: nfs
         server: truenas.rafaribe.com
