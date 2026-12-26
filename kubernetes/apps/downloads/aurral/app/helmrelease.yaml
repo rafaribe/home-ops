@@ -38,7 +38,7 @@ spec:
             env:
               PUID: "1000"
               PGID: "1000"
-              DOWNLOAD_FOLDER: /media/downloads
+              LIBRARY_FOLDER: /media/downloads
               TRUST_PROXY: "true"
               TZ: Europe/Lisbon
             probes:
@@ -70,7 +70,7 @@ spec:
       data:
         existingClaim: aurral
         globalMounts:
-          - path: /app/backend/data
+          - path: /config
       media:
         type: nfs
         server: truenas.rafaribe.com
