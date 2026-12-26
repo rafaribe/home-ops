@@ -34,11 +34,11 @@ spec:
           app:
             image:
               repository: ghcr.io/lklynet/aurral
-              tag: 2.13.0
+              tag: 3.5.2
             env:
               PUID: "1000"
               PGID: "1000"
-              DOWNLOAD_FOLDER: /media/downloads
+              LIBRARY_FOLDER: /media/downloads
               TRUST_PROXY: "true"
               TZ: Europe/Lisbon
             probes:
@@ -70,7 +70,7 @@ spec:
       data:
         existingClaim: aurral
         globalMounts:
-          - path: /app/backend/data
+          - path: /config
       media:
         type: nfs
         server: truenas.rafaribe.com
