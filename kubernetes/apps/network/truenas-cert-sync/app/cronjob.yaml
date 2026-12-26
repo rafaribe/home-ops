@@ -33,7 +33,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: sync
-              image: node:24-alpine
+              image: node:26-alpine
               command: ["node", "/app/sync.mjs"]
               securityContext:
                 allowPrivilegeEscalation: false
