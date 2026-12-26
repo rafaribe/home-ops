@@ -1,0 +1,29 @@
+---
+name: Renovate checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  manifests:
+    if: startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check changed manifests without executing PR code
+        run: |
+          git diff --check HEAD^1 HEAD
+          git diff --name-only --diff-filter=ACMRT -z HEAD^1 HEAD | ruby -ryaml -rjson -e '
+            STDIN.read.split("\0").each do |path|
+              abort "Unexpected symlink" if File.symlink?(path)
+              case File.extname(path)
+              when ".yaml", ".yml" then YAML.parse_stream(File.read(path), filename: path)
+              when ".json" then JSON.parse(File.read(path))
+              end
+            end
+          '

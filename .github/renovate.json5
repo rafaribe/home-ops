@@ -5,7 +5,6 @@
     'docker:enableMajor',
     'helpers:pinGitHubActionDigests',
     ':timezone(Europe/Lisbon)',
-    ':automergeBranch',
     ':disableRateLimiting',
     ':dependencyDashboard',
     ':semanticCommits',
@@ -20,11 +19,7 @@
     'github>rafaribe/home-ops//.github/renovate/packageRules.json5',
     'github>rafaribe/home-ops//.github/renovate/semanticCommits.json5',
   ],
-  onboarding: false,
-  requireConfig: 'ignored',
-  dependencyDashboard: {
-    title: 'Renovate Dashboard 🤖',
-  },
+  dependencyDashboardTitle: "Renovate Dashboard 🤖",
   suppressNotifications: [
     'prEditedNotification',
     'prIgnoreNotification',
