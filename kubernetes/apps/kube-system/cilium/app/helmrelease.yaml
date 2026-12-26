@@ -10,6 +10,9 @@ spec:
     name: cilium
   interval: 1h
   values:
+    updateStrategy:
+      rollingUpdate:
+        maxUnavailable: 1
     autoDirectNodeRoutes: true
     directRoutingSkipUnreachable: true
     annotateK8sNode: true
