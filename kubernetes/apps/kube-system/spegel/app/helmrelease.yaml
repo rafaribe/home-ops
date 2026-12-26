@@ -28,11 +28,3 @@ spec:
                   operator: In
                   values:
                     - amd64
-                - key: kubernetes.io/hostname
-                  operator: NotIn
-                  values:
-                    - srv-01 # NotReady; its stuck DaemonSet pod blocks spegel rollouts
-                    - tpi-1
-                    - tpi-2
-                    - tpi-3
-                    - tpi-4
