@@ -13,13 +13,11 @@ spec:
   values:
     controllers:
       recyclarr:
-        type: cronjob
+        type: deployment
+        strategy: Recreate
 
         annotations:
           reloader.stakater.com/auto: "true"
-
-        cronjob:
-          schedule: "@daily"
 
         pod:
           nodeSelector:
@@ -40,10 +38,13 @@ spec:
           app:
             image:
               repository: ghcr.io/recyclarr/recyclarr
-              tag: 8.8.1
-            args:
-              - sync
+              tag: 9.2.0
             env:
+              RECYCLARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: recyclarr-server-key
+                    key: password
               COMPlus_EnableDiagnostics: "0"
             envFrom:
               - secretRef:
@@ -53,7 +54,7 @@ spec:
                 cpu: 5m
                 memory: 36M
               limits:
-                memory: 128M
+                memory: 512Mi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -61,6 +62,10 @@ spec:
                 drop:
                   - ALL
     persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
       config:
         type: nfs
         server: truenas.rafaribe.com
