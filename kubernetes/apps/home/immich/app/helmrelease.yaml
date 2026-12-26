@@ -22,7 +22,7 @@ spec:
 
     controllers:
       server:
-        strategy: RollingUpdate
+        strategy: Recreate
         annotations:
           glance/description: Photo library and management
           glance/icon: di:immich
@@ -51,7 +51,7 @@ spec:
           main:
             image:
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+              tag: v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
             env:
               IMMICH_MEDIA_LOCATION: &mediaLocation /usr/src/app/upload
               IMMICH_WORKERS_INCLUDE: api
@@ -90,7 +90,7 @@ spec:
           main:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.3
+              tag: v4.0.1
             envFrom: *envFrom
             env:
               IMMICH_MEDIA_LOCATION: *mediaLocation
@@ -162,6 +162,12 @@ spec:
           REDIS_PORT: "6379"
 
     persistence:
+      server-cache:
+        type: emptyDir
+        advancedMounts:
+          server:
+            main:
+              - path: /cache
       library:
         type: nfs
         server: truenas.rafaribe.com
