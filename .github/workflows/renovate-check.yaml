@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   manifests:
-    if: startsWith(github.head_ref, 'renovate/')
+    if: startsWith(github.head_ref, 'renovate/') || startsWith(github.head_ref, 'chore/renovate-')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
