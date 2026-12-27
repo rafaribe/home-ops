@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/p-adamiec/free-games-claimer-remaster
-              tag: latest@sha256:5bfe5c95b539c38d5aa7b72ec45eb5837661047a645ee2442a57eaa4561e48ac
+              tag: latest@sha256:ca3a9d62fb894c4f4b03a05b0467d50144f6a084cf3a9844e4ee327fb8d604e6
             # Temporary fix for upstream steam.py. nodriver.find searches text.
             command: ["/bin/sh", "-ec"]
             args:
