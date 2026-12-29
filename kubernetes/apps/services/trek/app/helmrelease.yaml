@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: docker.io/mauriceboe/trek
-              tag: 5.3.0@sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d # 5.3.0 cannot migrate 4.x DBs (liketrek/TREK#3421); boot 5.2.2 once, then upgrade
+              tag: 5.3.1@sha256:80696f66e6df61a52632dfaac8f6b73053c6186943adb7e3d173de2af96669c7 # 5.3.0 cannot migrate 4.x DBs (liketrek/TREK#3421); boot 5.2.2 once, then upgrade
             env:
               NODE_ENV: production
               PORT: &port 3000
