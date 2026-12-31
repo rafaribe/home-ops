@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/atuinsh/atuin
-              tag: 18.29.0@sha256:b489e06ee1b0273856e93ee82ff27060b62ee85f986f28b5f46f1bf237b29e93
+              tag: 18.30.1@sha256:cb1f6d50ff8f2be295f6668a5823d0e770d36e286277eaa6532fd8a6d3b349d7
             env:
               ATUIN_HOST: 0.0.0.0
               ATUIN_PORT: &port 80
