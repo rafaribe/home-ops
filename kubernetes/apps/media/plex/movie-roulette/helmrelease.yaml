@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/sahara101/movie-roulette
-              tag: v5.5.8@sha256:fa03ce52b07016df5110d4bdc0d056dd1ae2b24595f32b80f4130fde62e0a18d
+              tag: v6.0.0@sha256:e471cca56bc128c4bf677b50ab8f4e4ff3e292bcf1b8fb6afa0900f2b00db225
             env:
               #Homepage ENV
               HOMEPAGE_MODE: "FALSE"
