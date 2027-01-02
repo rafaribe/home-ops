@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/actualbudget/actual
-              tag: 26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316
+              tag: 27.1.0@sha256:aba87f6e8ab3461654e1b634806fc46ff45358d39b27e00af8ba9a06c086ae89
             env:
               ACTUAL_PORT: &port 5006
             probes:
